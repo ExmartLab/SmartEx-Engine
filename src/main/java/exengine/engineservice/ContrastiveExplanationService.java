@@ -592,8 +592,7 @@ public class ContrastiveExplanationService extends ExplanationService {
 				}
 
 				pattern = String.format(
-						"The [device] is [AHR] and negate([AER]) because [PHR]. " + "[device] = %s " + "[AHR] = %s "
-								+ "[AER] = %s " + "[PHR] = %s",
+						"The %s is %s and not %s because %s. ",
 						deviceName, happenedAction.getState(), expectedAction.getState(), preconditionString);
 
 			} else if (happenedEvent instanceof Error) { // CC2
@@ -603,10 +602,7 @@ public class ContrastiveExplanationService extends ExplanationService {
 				LogEntry expectedAction = getDeviceAction(expectedRule, entityId);
 
 				pattern = String.format(
-						"[error] occurred so the [device] is negate([AER]). "
-								+ "[error] = %s "
-								+ "[device] = %s "
-								+ "[AER] = %s",
+						"%s occurred so the %s is not %s. ",
 						((Error) happenedEvent).getErrorName(), deviceName, expectedAction.getState());
 			}
 		} else { // CC3
@@ -626,10 +622,7 @@ public class ContrastiveExplanationService extends ExplanationService {
 			// result: <Device name> is off and not <action ER> because <rule name> wasn't
 			// fired.
 			pattern = String.format(
-					"The [device] is off and negate([AER]) because not all [PER]. "
-							+ "[device] = %s "
-							+ "[AER] = %s "
-							+ "[PER] = %s",
+					"The %s is off and not %s because not all %s. ",
 					device, expectedAction.getState(), preconditionString);
 		}
 

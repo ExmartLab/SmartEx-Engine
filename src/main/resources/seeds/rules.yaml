@@ -352,12 +352,6 @@
       entity_id: "binary_sensor.xlab_motion_sensor_occupancy"
       state: "on"
   conditions:
-    - name: "LabTemperature"
-      entity_id: "sensor.temperature_lab"
-      state: "26"
-    - name: "LabOccupancy"
-      entity_id: "binary_sensor.xlab_motion_sensor_occupancy"
-      state: "on"
     - name: "DayOfWeek"
       entity_id: "sensor.day_of_week"
       state: "wednesday"
@@ -383,9 +377,6 @@
       entity_id: "sensor.temperature_lab"
       state: "21"
   conditions:
-    - name: "LabTemperature"
-      entity_id: "sensor.temperature_lab"
-      state: "21"
     - name: "LabOccupancy"
       entity_id: "binary_sensor.xlab_motion_sensor_occupancy"
       state: "off"
@@ -437,13 +428,7 @@
     - name: "SocialRoomTemperature"
       entity_id: "sensor.socialroom_motion_sensor_device_temperature"
       state: "21"
-    - name: "SocialRoomMotion"
-      entity_id: "binary_sensor.socialroom_motion_sensor_motion"
-      state: "on"
   conditions:
-    - name: "SocialRoomTemperature"
-      entity_id: "sensor.socialroom_motion_sensor_device_temperature"
-      state: "21"
     - name: "SocialRoomMotion"
       entity_id: "binary_sensor.socialroom_motion_sensor_motion"
       state: "on"
@@ -465,13 +450,7 @@
     - name: "SocialRoomTemperature"
       entity_id: "sensor.socialroom_motion_sensor_device_temperature"
       state: "12"
-    - name: "SocialRoomMotion"
-      entity_id: "binary_sensor.socialroom_motion_sensor_motion"
-      state: "on"
   conditions:
-    - name: "SocialRoomTemperature"
-      entity_id: "sensor.socialroom_motion_sensor_device_temperature"
-      state: "12"
     - name: "SocialRoomMotion"
       entity_id: "binary_sensor.socialroom_motion_sensor_motion"
       state: "on"
@@ -493,13 +472,7 @@
     - name: "SocialRoomTemperature"
       entity_id: "sensor.socialroom_motion_sensor_device_temperature"
       state: "30"
-    - name: "SocialRoomMotion"
-      entity_id: "binary_sensor.socialroom_motion_sensor_motion"
-      state: "on"
   conditions:
-    - name: "SocialRoomTemperature"
-      entity_id: "sensor.socialroom_motion_sensor_device_temperature"
-      state: "30"
     - name: "SocialRoomMotion"
       entity_id: "binary_sensor.socialroom_motion_sensor_motion"
       state: "on"
@@ -521,13 +494,13 @@
     entity_id: "automation.floor_lamp_coffee_finished"
     state: "null"
   triggers:
-    - name: "CoffeeConsumption"
+    - name: "CoffeeCurrentConsumption"
       entity_id: "sensor.smart_plug_social_room_coffee_current_consumption"
       state: "0"
   conditions:
-    - name: "CoffeeConsumption"
+    - name: "CoffeeCurrentConsumption"
       entity_id: "sensor.smart_plug_social_room_coffee_current_consumption"
-      state: "0"
+      state: " was >800"
   actions:
     - name: "FloorLamp"
       entity_id: "light.xlab_stand_light_level_light_color_on_off"
@@ -543,10 +516,6 @@
     entity_id: "automation.floor_lamp_dark"
     state: "null"
   triggers:
-    - name: "LabIlluminance"
-      entity_id: "sensor.xlab_motion_sensor_illuminance"
-      state: "65"
-  conditions:
     - name: "LabIlluminance"
       entity_id: "sensor.xlab_motion_sensor_illuminance"
       state: "65"
@@ -595,16 +564,13 @@
       entity_id: "binary_sensor.meetingroom_door_contact_opening"
       state: "Open"
   conditions:
-    - name: "DoorContact"
-      entity_id: "binary_sensor.meetingroom_door_contact_opening"
-      state: "Open"
+    - name: "MotionSensor"
+      entity_id: "binary_sensor.meetingroom_motion_motion"
+      state: "Clear"
   actions:
     - name: "StatusLight"
       entity_id: "light.meeting_room_status_light"
       state: "Lawn green"
-    - name: "MotionSensor"
-      entity_id: "binary_sensor.meetingroom_motion_motion"
-      state: "Clear"
   ownerId: "1"
   ruleDescription: "When the meeting room door changes from Closed to Open, the status light turns Lawn green and the motion sensor switches to Clear."
   priority: 10
@@ -619,13 +585,7 @@
     - name: "DoorContact"
       entity_id: "binary_sensor.meetingroom_door_contact_opening"
       state: "Closed"
-    - name: "Occupancy"
-      entity_id: "binary_sensor.meetingroom_motion_occupancy"
-      state: "Detected"
   conditions:
-    - name: "DoorContact"
-      entity_id: "binary_sensor.meetingroom_door_contact_opening"
-      state: "Closed"
     - name: "Occupancy"
       entity_id: "binary_sensor.meetingroom_motion_occupancy"
       state: "Detected"
@@ -648,9 +608,6 @@
       entity_id: "weather.xmart_lab"
       state: "Rainy"
   conditions:
-    - name: "Weather"
-      entity_id: "weather.xmart_lab"
-      state: "Rainy"
     - name: "LunchWindow"
       entity_id: "sensor.time_of_day"
       state: "11:00-13:00"
@@ -673,9 +630,6 @@
       entity_id: "weather.xmart_lab"
       state: "Sunny"
   conditions:
-    - name: "Weather"
-      entity_id: "weather.xmart_lab"
-      state: "Sunny"
     - name: "LunchWindow"
       entity_id: "sensor.time_of_day"
       state: "11:00-13:00"
@@ -702,13 +656,7 @@
     - name: "LabWeather"
       entity_id: "weather.xmart_lab"
       state: "sunny"
-    - name: "LabTemperature"
-      entity_id: "sensor.temperature_lab"
-      state: "30"
   conditions:
-    - name: "LabWeather"
-      entity_id: "weather.xmart_lab"
-      state: "sunny"
     - name: "LabTemperature"
       entity_id: "sensor.temperature_lab"
       state: "30"
@@ -730,10 +678,6 @@
     - name: "MovieScene"
       entity_id: "scene.movie"
       state: "on"
-  conditions:
-    - name: "MovieScene"
-      entity_id: "scene.movie"
-      state: "on"
   actions:
     - name: "CurtainShutter"
       entity_id: "cover.xlab_curtain_shutter_cover"
@@ -752,10 +696,6 @@
     - name: "LabTemperature"
       entity_id: "sensor.temperature_lab"
       state: "20"
-  conditions:
-    - name: "LabTemperature"
-      entity_id: "sensor.temperature_lab"
-      state: "20"
   actions:
     - name: "CurtainShutter"
       entity_id: "cover.xlab_curtain_shutter_cover"
@@ -771,10 +711,6 @@
     entity_id: "automation.curtain_shutter_open_movie_ended"
     state: "null"
   triggers:
-    - name: "MovieScene"
-      entity_id: "scene.movie"
-      state: "off"
-  conditions:
     - name: "MovieScene"
       entity_id: "scene.movie"
       state: "off"

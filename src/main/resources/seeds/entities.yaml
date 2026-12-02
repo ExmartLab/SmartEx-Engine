@@ -22,12 +22,8 @@
   deviceName: "robo_cleaner"
   controllability: "non-mutable"
 
-- entityId: "vacuum.deebot"
+- entityId: "vacuum.deebot_3"
   deviceName: "robo_cleaner"
-  controllability: "actionable"
-
-- entityId: "light.meeting_room_status_light"
-  deviceName: "status_light"
   controllability: "actionable"
 
 - entityId: "status.lamp"
