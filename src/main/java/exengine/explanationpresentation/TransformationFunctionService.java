@@ -87,6 +87,7 @@ public class TransformationFunctionService {
 	 */
 	public String getConditionsString(Rule rule) {
 		//TODO how to handle new way of storing conditions here?s
+		if (rule.getConditions().isEmpty()) return "";
 		String conditionsString = rule.getConditions().get(0).getName() + " is " + rule.getConditions().get(0).getState();
 		for (int i = 1; i < rule.getConditions().size(); i++) {
 			conditionsString = String.format("%s and %s is %s", conditionsString, rule.getConditions().get(i).getName(),rule.getConditions().get(i).getState() );
