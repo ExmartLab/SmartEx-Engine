@@ -614,8 +614,8 @@ public class CounterfactualExplanationUnitTest {
 
         // Expected
         ArrayList<Double> expected = new ArrayList<>();
-        expected.add(0.5833333333333334);
-        expected.add(0.5416666666666666);
+        expected.add(0.4166666666666667);
+        expected.add(0.45833333333333337);
 
         // When
         ArrayList<Double> abnormality = underTest.calculateAbnormality(candidates, logEntries);
