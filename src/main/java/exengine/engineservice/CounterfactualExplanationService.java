@@ -731,10 +731,10 @@ public class CounterfactualExplanationService extends ExplanationService {
                     }
 
                 }
-                if (currentState.contains(c)) { // c is part of a subtractive explanation --> abnormality is beneficial
+                if (currentState.contains(c)) { // c is part of a subtractive explanation --> abnormality (rarity) of the state to be removed
+                    sum += 1 - identical / all;
+                } else {    // c is part of an additive explanation --> normality (frequency) of the state to be achieved
                     sum += identical / all;
-                } else {    // c is part of an additive explanation --> abnormality is not beneficial
-                    sum += 1 - identical / all; // = abnormality(all other states of the device except for c)
                 }
 
 
